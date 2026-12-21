@@ -1,0 +1,14 @@
+import assert from 'node:assert';
+import { evaluate } from './rules.js';
+const b = { safety: ['none'], pain: '1', features: ['d1', 'd2'], recent: 'yes', onset: 'yes', hard: 'low', loose: 'high' };
+const r = o => evaluate({ ...b, ...o });
+assert.equal(r({}).subtype, 'IBS-D');
+assert.equal(r({ hard: 'high', loose: 'low' }).subtype, 'IBS-C');
+assert.equal(r({ hard: 'high' }).subtype, 'IBS-M');
+assert.equal(r({ loose: 'low' }).subtype, 'IBS-U');
+assert.equal(r({ pain: '<1' }).reason, 'pain');
+assert.equal(r({ features: ['d3'] }).reason, 'features');
+assert.equal(r({ recent: 'no' }).reason, 'duration');
+assert.equal(r({ onset: 'no' }).reason, 'duration');
+for (const s of ['blood', 'weight', 'night', 'fever', 'family']) assert.equal(r({ safety: [s], pain: '<1' }).result, 'urgent');
+console.log('All rule tests passed');
