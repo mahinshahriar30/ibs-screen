@@ -5,6 +5,7 @@ export const T = {
     notice: ['Screening only, not a diagnosis. Your answers stay on your device unless you choose to share them for research.', 'এটি শুধু স্ক্রিনিং, রোগ নির্ণয় নয়। গবেষণার জন্য শেয়ার করতে না চাইলে আপনার উত্তর আপনার ডিভাইসেই থাকবে।'],
     consent: ['I have read the information sheet and agree to take part', 'আমি তথ্যপত্রটি পড়েছি এবং অংশ নিতে সম্মত'],
     share: ['Share my answers anonymously for research (optional)', 'গবেষণার জন্য আমার উত্তর নাম ছাড়া শেয়ার করুন (ঐচ্ছিক)'],
+    consentT: ['Consent', 'সম্মতি'],
     begin: ['Begin screening', 'স্ক্রিনিং শুরু করুন'], next: ['Next', 'পরবর্তী'], back: ['Back', 'পেছনে'], see: ['See my result', 'আমার ফলাফল দেখুন'],
     about: ['About you', 'আপনার সম্পর্কে'], age: ['Your age', 'আপনার বয়স'], gender: ['Gender', 'লিঙ্গ'], male: ['Male', 'পুরুষ'], female: ['Female', 'নারী'],
     place: ['Where do you study?', 'আপনি কোথায় পড়েন?'], university: ['University', 'বিশ্ববিদ্যালয়'], medical: ['Medical college', 'মেডিকেল কলেজ'],

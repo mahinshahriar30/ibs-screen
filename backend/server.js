@@ -45,4 +45,4 @@ app.get('/api/export.csv', async (req, res) => {
 
 app.listen(e.PORT || 4000, () => console.log('API running'));
 // Keep-awake: Render sets RENDER_EXTERNAL_URL automatically.
-if (e.RENDER_EXTERNAL_URL) setInterval(() => fetch(e.RENDER_EXTERNAL_URL + '/health').catch(() => { }), 10 * 60 * 1000);
+if (e.RENDER_EXTERNAL_URL) setInterval(() => fetch(e.RENDER_EXTERNAL_URL + '/health').catch(() => {}), 10 * 60 * 1000);
