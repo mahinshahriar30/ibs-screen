@@ -29,6 +29,7 @@ A bilingual (English / Bangla) web application that screens university and medic
 
 - Rome IV-based IBS screening in about 3–5 minutes
 - English and Bangla, switchable at any time from the top-right corner
+- Consent, 18+ confirmation and the optional research-sharing choice on the first screen, before any question
 - Respondent details screen (age, gender, university or medical college), restricted to ages 18 and over
 - Safety check that gives a "see a clinician soon" result when a warning symptom is reported
 - Bristol stool chart with pictures on the stool type screen
@@ -270,7 +271,6 @@ This removes every row, so run it only before collection begins.
 ## Known limitations
 
 - Laxative use is not asked, so subtype results should be interpreted with that limitation.
-- Age, gender and study place are asked before consent is given. They are kept only on the device unless the respondent consents and shares.
 - Anyone with a link can submit data, so the dataset may contain responses from people outside the target group.
 - The PDF summary uses the browser's print-to-PDF function.
 

@@ -36,6 +36,7 @@ async function flush() {
 }
 const start = {
   consent: false,
+  adult: false,
   share: false,
   age: "",
   gender: "",
@@ -93,11 +94,10 @@ function App() {
       </Opt>
     ));
   const under = a.age !== "" && +a.age < 18;
-  const out = step === 8 ? evaluate(a) : null;
+  const out = step === 7 ? evaluate(a) : null;
   const ready = [
-    true,
+    a.consent && a.adult,
     +a.age >= 18 && +a.age <= 100 && a.gender && a.place,
-    a.consent,
     a.safety.length,
     a.pain,
     a.features.length,
@@ -106,8 +106,8 @@ function App() {
   ][step];
 
   function next() {
-    if (step === 7 && a.share) {
-      const { consent, share, ...answers } = a;
+    if (step === 6 && a.share) {
+      const { consent, share, adult, ...answers } = a;
       write([
         ...read(),
         {
@@ -123,22 +123,11 @@ function App() {
     setStep(step + 1);
   }
   const title =
-    step === 8
+    step === 7
       ? t({ positive: "posT", negative: "negT", urgent: "urgT" }[out.result])
       : step === 0
         ? "IBS-Screen"
-        : t(
-            [
-              "",
-              "about",
-              "consentT",
-              "safetyT",
-              "painT",
-              "featT",
-              "durT",
-              "stoolT",
-            ][step],
-          );
+        : t(["", "about", "safetyT", "painT", "featT", "durT", "stoolT"][step]);
 
   return (
     <main className={out ? out.result : ""}>
@@ -157,17 +146,31 @@ function App() {
             </button>
           ))}
         </div>
-        {step > 2 && step < 8 && (
+        {step > 1 && step < 7 && (
           <small>
             {lang === "en"
-              ? `Step ${step - 2} of 5`
-              : `ধাপ ${(step - 2).toLocaleString("bn-BD")}/৫`}
+              ? `Step ${step - 1} of 5`
+              : `ধাপ ${(step - 1).toLocaleString("bn-BD")}/৫`}
           </small>
         )}
         <h1>{title}</h1>
       </header>
       <section>
-        {step === 0 && <p>{t("intro")}</p>}
+        {step === 0 && (
+          <>
+            <p>{t("intro")}</p>
+            <p className="note">{t("notice")}</p>
+            <Opt on={a.consent} onClick={() => set("consent", !a.consent)}>
+              {t("consent")}
+            </Opt>
+            <Opt on={a.adult} onClick={() => set("adult", !a.adult)}>
+              {t("adult")}
+            </Opt>
+            <Opt on={a.share} onClick={() => set("share", !a.share)}>
+              {t("share")}
+            </Opt>
+          </>
+        )}
         {step === 1 && (
           <>
             <label>
@@ -198,22 +201,11 @@ function App() {
         )}
         {step === 2 && (
           <>
-            <p className="note">{t("notice")}</p>
-            <Opt on={a.consent} onClick={() => set("consent", !a.consent)}>
-              {t("consent")}
-            </Opt>
-            <Opt on={a.share} onClick={() => set("share", !a.share)}>
-              {t("share")}
-            </Opt>
-          </>
-        )}
-        {step === 3 && (
-          <>
             <h2>{t("safetyQ")}</h2>
             {many("safety", ["blood", "weight", "night", "fever", "family"])}
           </>
         )}
-        {step === 4 && (
+        {step === 3 && (
           <>
             <h2>{t("painQ")}</h2>
             {one("pain", [
@@ -225,13 +217,13 @@ function App() {
             ])}
           </>
         )}
-        {step === 5 && (
+        {step === 4 && (
           <>
             <h2>{t("featQ")}</h2>
             {many("features", ["d1", "d2", "d3"])}
           </>
         )}
-        {step === 6 && (
+        {step === 5 && (
           <>
             <h2>{t("recentQ")}</h2>
             {one("recent", [
@@ -245,7 +237,7 @@ function App() {
             ])}
           </>
         )}
-        {step === 7 && (
+        {step === 6 && (
           <>
             <div className="bristol">
               {[1, 2, 6, 7].map((n) => (
@@ -304,10 +296,10 @@ function App() {
         )}
       </section>
       <footer>
-        {step < 8 ? (
+        {step < 7 ? (
           <>
             <button className="go" disabled={!ready} onClick={next}>
-              {t(step === 0 ? "begin" : step === 7 ? "see" : "next")}
+              {t(step === 0 ? "begin" : step === 6 ? "see" : "next")}
             </button>
             {step > 0 && (
               <button className="link" onClick={() => setStep(step - 1)}>
